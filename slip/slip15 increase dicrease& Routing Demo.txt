@@ -1,0 +1,63 @@
+Q. 1) Build a React component with two buttons (+ and -) to increase or decrease a numeric value.
+App.js=>
+import React, { useState } from 'react';
+
+function App() {
+  const [value, setValue] = useState(0);
+
+  return (
+    <div>
+      <h2>Increment and Decrement</h2>
+      <h3>Value: {value}</h3>
+      <button onClick={() => setValue(value + 1)}>+</button>
+      <button onClick={() => setValue(value - 1)}>-</button>
+    </div>
+  );
+}
+
+export default App;
+
+Q. 2) Design a Routing Demo app in Angular with Home, About, and Contact Components.
+App.ts=>
+src/app/home.ts
+import { Component } from '@angular/core';
+@Component({ selector: 'app-home', standalone: true, template: '<h3>Home Page</h3><p>Welcome to Home.</p>' })
+export class HomeComponent {}
+src/app/about.ts
+import { Component } from '@angular/core';
+@Component({ selector: 'app-about', standalone: true, template: '<h3>About Page</h3><p>This is the About page.</p>' })
+export class AboutComponent {}
+src/app/contact.ts
+import { Component } from '@angular/core';
+@Component({ selector: 'app-contact', standalone: true, template: '<h3>Contact Page</h3><p>Email: student@example.com</p>' })
+export class ContactComponent {}
+src/app/app.ts
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink, Routes, provideRouter } from '@angular/router';
+import { HomeComponent } from './home';
+import { AboutComponent } from './about';
+import { ContactComponent } from './contact';
+
+export const routes: Routes = [
+{ path: '', component: HomeComponent },
+{ path: 'about', component: AboutComponent },
+{ path: 'contact', component: ContactComponent }
+];
+
+@Component({
+selector: 'app-root',
+standalone: true,
+imports: [RouterOutlet, RouterLink],
+templateUrl: './app.html'
+})
+export class App {}
+src/app/app.html
+<h2>Angular Routing Demo</h2>
+<nav>
+<a routerLink="/">Home</a> |
+<a routerLink="/about">About</a> |
+<a routerLink="/contact">Contact</a>
+</nav>
+<hr>
+<router-outlet></router-outlet>
+

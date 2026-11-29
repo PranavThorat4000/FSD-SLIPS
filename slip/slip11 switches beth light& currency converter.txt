@@ -1,0 +1,69 @@
+Q. 1) Create a React app that switches between light and dark background colors when a button is clicked.
+
+App.js=>
+import React, { useState } from 'react';
+
+function App() {
+  const [dark, setDark] = useState(false);
+
+  const pageStyle = {
+    backgroundColor: dark ? '#222' : '#fff',
+    color: dark ? '#fff' : '#222',
+    minHeight: '100vh',
+    padding: '20px'
+  };
+
+  return (
+    <div style={pageStyle}>
+      <h2>Light and Dark Mode</h2>
+      <button onClick={() => setDark(!dark)}>Switch Theme</button>
+      <p>The background changes when you click the button.</p>
+    </div>
+  );
+}
+
+export default App;
+
+Q. 2) Design a Currency Converter app in Angular that converts between INR and USD using fixed conversion rates.
+
+App.ts=>
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  rate = 83;               // 1 USD = 83 INR (fixed)
+  amount: number | null = null;
+  mode = 'INR_USD';
+  result = '';
+
+  convert() {
+    const value = Number(this.amount);
+    if (this.mode === 'INR_USD') {
+      this.result = '$' + (value / this.rate).toFixed(2);
+    } else {
+      this.result = '?' + (value * this.rate).toFixed(2);
+    }
+  }
+}
+App.html=>
+<div class="box">
+  <h1>Currency Converter</h1>
+  <input type="number" [(ngModel)]="amount" placeholder="Enter amount">
+  <select [(ngModel)]="mode">
+    <option value="INR_USD">INR ? USD</option>
+    <option value="USD_INR">USD ? INR</option>
+  </select>
+  <br>
+  <button (click)="convert()">Convert</button>
+  <h2>Result: {{ result }}</h2>
+  <p>Rate: 1 USD = {{ rate }} INR</p>
+</div>
+
+

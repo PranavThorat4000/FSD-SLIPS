@@ -1,0 +1,46 @@
+Q. 1) Write a React app that takes text input from the user and displays the reversed text.
+App.js=>
+import React, { useState } from 'react';
+
+function App() {
+  const [text, setText] = useState('');
+
+  const reversedText = text.split('').reverse().join('');
+
+  return (
+    <div>
+      <h2>Reverse Text</h2>
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Enter text"
+      />
+      <h3>Reversed Text: {reversedText}</h3>
+    </div>
+  );
+}
+
+export default App;
+
+Q. 2) Write an Angular program to demonstrate string interpolation by displaying a dynamic message stored in a component class.
+
+App.ts=>
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html'
+})
+export class App {
+  message = 'Welcome to Angular!';
+  studentName = 'Student';
+}
+
+App.html=>
+<h2>String Interpolation Demo</h2>
+<p>{{ message }}</p>
+<h3>Hello, {{ studentName }}!</h3>
+
+

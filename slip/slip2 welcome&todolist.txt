@@ -1,0 +1,60 @@
+Q. 1) Design a React app to display a welcome message like “Hello, User!”.
+App.js=.
+function App() {
+  return (
+    <div>
+      <h1>Hello, User!</h1>
+      <p>Welcome to React Application.</p>
+    </div>
+  );
+}
+
+export default App;
+Q. 2) Develop a Todo List app in Angular that allows adding, displaying, and deleting tasks.
+App.ts=>
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+imports: [FormsModule, CommonModule],
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+
+  task = '';
+  tasks: string[] = [];
+
+  addTask() {
+    if (this.task.trim() !== '') {
+      this.tasks.push(this.task);
+      this.task = '';
+    }
+  }
+
+  deleteTask(index: number) {
+    this.tasks.splice(index, 1);
+  }
+}
+
+App.html=>
+<h2>Todo List Application</h2>
+
+<input
+  type="text"
+  [(ngModel)]="task"
+  placeholder="Enter task">
+
+<button (click)="addTask()">Add Task</button>
+
+<h3>My Tasks</h3>
+
+<ul>
+  <li *ngFor="let t of tasks; let i = index">
+    {{ t }}
+    <button (click)="deleteTask(i)">Delete</button>
+  </li>
+</ul>
+

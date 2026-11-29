@@ -1,0 +1,101 @@
+Q. 1) Design a React component that displays a random emoji each time a button is clicked.
+
+App.js=>
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+
+  const [emoji, setEmoji] = useState('??');
+
+  function changeEmoji() {
+
+    const emojis = ['??', '??', '??', '??', '??', '??'];
+
+    const random = Math.floor(Math.random() * emojis.length);
+
+    setEmoji(emojis[random]);
+  }
+
+  return (
+    <div className="App">
+
+      <h2>Random Emoji Generator</h2>
+
+      <h1 style={{ fontSize: '60px' }}>{emoji}</h1>
+
+      <button onClick={changeEmoji}>
+        Generate Emoji
+      </button>
+
+    </div>
+  );
+}
+
+export default App;
+Q. 2) Develop a Feedback Form with star rating and comments in Angular.
+App.ts=>
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+
+export class App {
+
+  rating = 0;
+  comments = '';
+  message = '';
+
+  setRating(value: number) {
+    this.rating = value;
+  }
+
+  submitFeedback() {
+
+    if (this.rating === 0) {
+      this.message = 'Please select a rating';
+    }
+    else if (this.comments.trim() === '') {
+      this.message = 'Please enter comments';
+    }
+    else {
+      this.message = 'Thank you for your feedback!';
+    }
+
+  }
+}
+
+Html.ts=>
+<h2>Feedback Form</h2>
+
+<h3>Select Star Rating:</h3>
+
+<button (click)="setRating(1)">?</button>
+<button (click)="setRating(2)">?</button>
+<button (click)="setRating(3)">?</button>
+<button (click)="setRating(4)">?</button>
+<button (click)="setRating(5)">?</button>
+
+<p>Rating: {{ rating }} / 5</p>
+
+<h3>Comments:</h3>
+
+<textarea
+  [(ngModel)]="comments"
+  placeholder="Enter your comments">
+</textarea>
+
+<br><br>
+
+<button (click)="submitFeedback()">
+  Submit Feedback
+</button>
+
+<h3>{{ message }}</h3>
+

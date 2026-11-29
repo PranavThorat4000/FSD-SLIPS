@@ -1,0 +1,86 @@
+Q. 1) Create a React component that displays a hidden message when a button is clicked.
+App.js=>
+import { useState } from 'react';
+
+function App() {
+  const [show, setShow] = useState(false);
+
+  return (
+    <div>
+      <h2>Hidden Message</h2>
+
+      <button onClick={() => setShow(!show)}>
+        Show Message
+      </button>
+
+      {show && <p>Hello! Welcome to React.</p>}
+    </div>
+  );
+}
+
+export default App;
+
+Q. 2) Design an Angular app for student registration with validation for name, email, and mobile number.
+
+App.ts=>
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.html'
+})
+export class App {
+
+  name = '';
+  email = '';
+  mobile = '';
+
+  message = '';
+
+  register() {
+
+    if (this.name.trim() === '') {
+      this.message = 'Please enter name';
+    }
+    else if (!this.email.includes('@')) {
+      this.message = 'Enter valid email';
+    }
+    else if (!/^[0-9]{10}$/.test(this.mobile)) {
+      this.message = 'Enter valid 10 digit mobile number';
+    }
+    else {
+      this.message = 'Registration Successful!';
+    }
+  }
+}
+
+
+App.html=>
+<h2>Student Registration Form</h2>
+
+<form (ngSubmit)="register()">
+
+  <label>Student Name:</label><br>
+  <input type="text"
+         name="name"
+         [(ngModel)]="name"><br><br>
+
+  <label>Email:</label><br>
+  <input type="email"
+         name="email"
+         [(ngModel)]="email"><br><br>
+
+  <label>Mobile Number:</label><br>
+  <input type="text"
+         name="mobile"
+         [(ngModel)]="mobile"
+         maxlength="10"><br><br>
+
+  <button type="submit">Register</button>
+
+</form>
+
+<h3>{{ message }}</h3>

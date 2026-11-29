@@ -1,0 +1,69 @@
+Q. 1) Write a React app that displays a browser alert message when a button is clicked.
+App.js=>
+import React from 'react';
+
+function App() {
+  function showAlert() {
+    alert('Hello! This is a browser alert.');
+  }
+
+  return (
+    <div>
+      <h2>Alert Message Application</h2>
+      <button onClick={showAlert}>Show Alert</button>
+    </div>
+  );
+}
+
+export default App;
+
+Q. 2) Build a Timer or Stopwatch app in Angular with Start, Pause, and Reset buttons.
+App.ts=>
+import { Component, OnDestroy } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App implements OnDestroy {
+  seconds = 0;
+  timer: any = null;
+
+  get display() {
+    const m = Math.floor(this.seconds / 60).toString().padStart(2, '0');
+    const s = (this.seconds % 60).toString().padStart(2, '0');
+    return m + ':' + s;
+  }
+
+  start() {
+    if (!this.timer) {
+      this.timer = setInterval(() => this.seconds++, 1000);
+    }
+  }
+
+  pause() {
+    clearInterval(this.timer);
+    this.timer = null;
+  }
+
+  reset() {
+    this.pause();
+    this.seconds = 0;
+  }
+
+  ngOnDestroy() {
+    this.pause();
+  }
+}
+
+App.html=>
+<div class="watch">
+  <h1>Stopwatch</h1>
+  <h2>{{ display }}</h2>
+  <button (click)="start()">Start</button>
+  <button (click)="pause()">Pause</button>
+  <button (click)="reset()">Reset</button>
+</div>
+

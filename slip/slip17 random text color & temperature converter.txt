@@ -1,0 +1,60 @@
+
+Q. 1) Create a React app that changes the color of a text randomly when a button is clicked.
+App.js=>
+import React, { useState } from 'react';
+
+function App() {
+  const colors = ['red', 'blue', 'green', 'purple', 'orange'];
+  const [color, setColor] = useState('black');
+
+  function changeColor() {
+    const index = Math.floor(Math.random() * colors.length);
+    setColor(colors[index]);
+  }
+
+  return (
+    <div>
+      <h2>Random Text Color</h2>
+      <h1 style={{ color: color }}>Hello React!</h1>
+      <button onClick={changeColor}>Change Text Color</button>
+    </div>
+  );
+}
+
+export default App;
+
+Q. 2) Develop a Temperature Converter app to convert Celsius and Fahrenheit values in Angular
+App.ts=>
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.html'
+})
+export class App {
+  celsius = 0;
+  fahrenheit = 32;
+
+  convertToFahrenheit() {
+    this.fahrenheit = (this.celsius * 9 / 5) + 32;
+  }
+
+  convertToCelsius() {
+    this.celsius = (this.fahrenheit - 32) * 5 / 9;
+  }
+}
+App.html=>
+<h2>Temperature Converter</h2>
+<h3>Celsius to Fahrenheit</h3>
+<input type="number" [(ngModel)]="celsius">
+<button (click)="convertToFahrenheit()">Convert to Fahrenheit</button>
+<p>Fahrenheit: {{ fahrenheit }} °F</p>
+<hr>
+<h3>Fahrenheit to Celsius</h3>
+<input type="number" [(ngModel)]="fahrenheit">
+<button (click)="convertToCelsius()">Convert to Celsius</button>
+<p>Celsius: {{ celsius }} °C</p>
+

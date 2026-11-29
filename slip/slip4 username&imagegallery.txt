@@ -1,0 +1,90 @@
+Q. 1) Create a React app that takes the user’s name as input and displays it below the textbox instantly.
+
+App.js=>
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+
+  const [name, setName] = useState('');
+
+  return (
+    <div className="App">
+
+      <h2>User Name Application</h2>
+
+      <input
+        type="text"
+        placeholder="Enter your name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <h3>Hello, {name}</h3>
+
+    </div>
+  );
+}
+
+export default App;
+Q. 2) Build an Image Gallery app in Angular that displays multiple images and enlarges an image when clicked.
+App.ts=>
+import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  imports: [CommonModule],
+  selector: 'app-root',
+  styleUrl: './app.css',
+  templateUrl: './app.html',
+})
+export class App {
+images = [
+      'https://picsum.photos/id/1015/400/300',
+    'https://picsum.photos/id/1018/400/300',
+    'https://picsum.photos/id/1020/400/300',
+    'https://picsum.photos/id/1024/400/300'
+
+  ];
+
+  selectedImage = '';
+
+  enlargeImage(image: string) {
+    this.selectedImage = image;
+  }
+
+  closeImage() {
+    this.selectedImage = '';
+  }
+}
+
+
+App.html=>
+<h2>Image Gallery</h2>
+
+<div class="gallery">
+
+  <img
+    *ngFor="let img of images"
+    [src]="img"
+    width="150"
+    height="120"
+    (click)="enlargeImage(img)"
+  >
+
+</div>
+
+<div *ngIf="selectedImage">
+  <h3>Selected Image</h3>
+
+  <img
+    [src]="selectedImage"
+    width="400"
+    height="300"
+  >
+
+  <br>
+
+  <button (click)="closeImage()">Close</button>
+</div>
+

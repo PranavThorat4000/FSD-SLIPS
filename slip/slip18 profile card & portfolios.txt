@@ -1,0 +1,61 @@
+Q. 1) Design a simple profile card showing a user’s name, photo, and email using React components.
+ProfileCard.js (new file in src) :
+function ProfileCard({ name, photo, email }) {
+  return (
+    <div className="card">
+      <img src={photo} alt={name} />
+      <h3>{name}</h3>
+      <p>{email}</p>
+    </div>
+  );
+}
+
+export default ProfileCard;
+
+App.js :
+import ProfileCard from './ProfileCard';
+import './App.css';
+
+function App() {
+  return (
+    <div className="container">
+      <h1>User Profile</h1>
+      <ProfileCard
+        name="Pravin "
+        photo="https://i.pravatar.cc/150?img=12"
+        email="pravin21@gmail.com"
+      />
+    </div>
+  );
+}
+
+export default App;
+
+
+Q. 2) Create an angular app to display student portfolios.
+src/app/app.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+selector: 'app-root',
+standalone: true,
+imports: [CommonModule],
+templateUrl: './app.html'
+})
+export class App {
+students = [
+{ name: 'Amit', course: 'BSc Computer Science', skill: 'HTML, CSS' },
+{ name: 'Neha', course: 'BSc Computer Science', skill: 'JavaScript, React' },
+{ name: 'Rahul', course: 'BSc Computer Science', skill: 'Angular, TypeScript' }
+];
+}
+src/app/app.html
+<h2>Student Portfolios</h2>
+<div *ngFor="let student of students">
+<h3>{{ student.name }}</h3>
+<p>Course: {{ student.course }}</p>
+<p>Skills: {{ student.skill }}</p>
+<hr>
+</div>
+
